@@ -1,78 +1,424 @@
 <!DOCTYPE html>
+<!--
+  AlphaWord — landing page (also the app's Support URL, see #support).
+
+  Plain static files, no build step and no third-party requests:
+    index.html              this page (English text; Turkish comes from site.js)
+    assets/css/site.css     all styling
+    assets/js/site.js       language switch, hero orbit, playable demo, leaderboard
+    assets/img/en|tr/*.jpg  real app screens in both languages
+
+  The English text below is the source; every element with data-i18n has a
+  Turkish twin in site.js (same key). Add a text → add both. The same goes
+  for data-i18n-ph (placeholder) and data-i18n-label (aria-label).
+-->
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AlphaWord — Support</title>
-<style>
-  :root { --ink:#1d1b26; --muted:#5d5a6b; --brand:#6929e0; --line:#e7e3f3; --bg:#faf8ff; }
-  * { box-sizing:border-box; }
-  body { margin:0; background:var(--bg); color:var(--ink);
-         font:17px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
-  main { max-width:720px; margin:0 auto; padding:48px 22px 72px; }
-  h1 { font-size:34px; line-height:1.15; margin:0 0 6px; color:var(--brand); }
-  h2 { font-size:20px; margin:38px 0 10px; }
-  .muted { color:var(--muted); }
-  a { color:var(--brand); }
-  .card { background:#fff; border:1px solid var(--line); border-radius:16px; padding:18px 20px; margin:12px 0; }
-  .card h3 { margin:0 0 4px; font-size:17px; }
-  .card p { margin:0; color:var(--muted); font-size:16px; }
-  footer { margin-top:44px; padding-top:18px; border-top:1px solid var(--line); font-size:15px; }
-</style>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AlphaWord — A to Z word game for iPhone</title>
+<meta name="description" content="26 letters, 4 minutes. AlphaWord gives you one clue for every letter of the alphabet. Play the demo in your browser.">
+<meta name="theme-color" content="#0d0620">
+<meta property="og:type" content="website">
+<meta property="og:title" content="AlphaWord — 26 letters. 4 minutes. Go.">
+<meta property="og:description" content="One clue for every letter of the alphabet, against a four-minute clock. Play the demo in your browser.">
+<meta property="og:image" content="https://ardattoprak.github.io/az-word-game/assets/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" sizes="64x64" href="assets/img/icon-64.png">
+<link rel="apple-touch-icon" href="assets/img/icon-180.png">
+<link rel="stylesheet" href="assets/css/site.css">
 </head>
 <body>
-<main>
-<h1>AlphaWord</h1>
-<p class="muted">A to Z word game for iPhone. Read the clue, type the word,
-and race from A to Z before the clock runs out.</p>
 
-<h2>Contact support</h2>
-<p>Email <a href="mailto:ardattoprak@gmail.com">ardattoprak@gmail.com</a>.
-Tell us your username and what happened; a screenshot helps.</p>
+<!-- Icons used more than once, drawn once. -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-bulb" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a7 7 0 0 0-4.2 12.6c.6.5 1 1.2 1.1 1.9l.1.5h6l.1-.5c.1-.7.5-1.4 1.1-1.9A7 7 0 0 0 12 2Zm-2.5 17h5v1a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-1Z"/></symbol>
+  <symbol id="i-skip" viewBox="0 0 24 24"><path fill="currentColor" d="M3.5 6.2v11.6c0 .8.9 1.3 1.6.8l7.4-5v4.2c0 .8.9 1.3 1.6.8l8-5.8a1 1 0 0 0 0-1.6l-8-5.8c-.7-.5-1.6 0-1.6.8v4.200l-7.400-5c-.7-.5-1.600 0-1.600.8Z"/></symbol>
+  <symbol id="i-snow" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M12 2v20M3.300 7l17.400 10M20.700 7 3.300 17M12 5.500 9.500 3.500M12 5.500l2.500-2M12 18.500l-2.500 2M12 18.500l2.500 2M5.800 8.500 2.800 9.600M5.800 8.500 5.300 5.400M18.200 15.500l3 1.100M18.200 15.500l.5 3.100M18.200 8.500l3-1.100M18.200 8.500l.5-3.100M5.800 15.500l-3 1.100M5.800 15.500l-.5 3.100"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path fill="currentColor" d="m12 2.500 2.900 6 6.600.900-4.800 4.600 1.200 6.500L12 17.400l-5.900 3.100 1.200-6.500L2.500 9.400l6.600-.900L12 2.500Z"/></symbol>
+  <symbol id="i-flame" viewBox="0 0 24 24"><path fill="currentColor" d="M13 2c.5 3-1 4.700-2.400 6.300C9.200 9.900 8 11.300 8 13.500a4 4 0 0 0 1.300 3c-.2-1.900.6-3.200 1.900-4.300.3 2 1.800 2.600 1.800 4.500 0 .7-.2 1.300-.6 1.800A4.500 4.500 0 0 0 16.500 14c0-1.200-.4-2.200-.9-3.100 1.700.8 3.400 2.900 3.400 5.600A7 7 0 0 1 5 16.500C5 10.500 11.500 8.500 13 2Z"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="m5 12.500 4.500 4.500L19 7.500"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M12 9v4l2.500 2M9.500 2.500h5"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.400" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" d="M7 4.800v14.400c0 .8.900 1.300 1.600.800l11-7.200a1 1 0 0 0 0-1.600l-11-7.200C7.900 3.500 7 4 7 4.800Z"/></symbol>
+  <symbol id="i-coin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#FFD43B"/><circle cx="12" cy="12" r="6.500" fill="none" stroke="#F0B400" stroke-width="2"/></symbol>
+</svg>
 
-<h2>Common questions</h2>
+<!-- Floating navigation. Its second row is the page's scroll progress,
+     shown the way the game shows a run: A to Z, letters turning green. -->
+<header class="nav" id="nav">
+  <div class="nav-row">
+    <a class="wordmark" href="#top">AlphaWord</a>
+    <nav class="nav-links" aria-label="Sections" data-i18n-label="a.sections">
+      <a href="#play" data-i18n="nav.play">Gameplay</a>
+      <a href="#powerups" data-i18n="nav.powerups">Power-ups</a>
+      <a href="#demo" data-i18n="nav.demo">Demo</a>
+      <a href="#compete" data-i18n="nav.compete">Compete</a>
+      <a href="#build" data-i18n="nav.build">How it's built</a>
+    </nav>
+    <div class="nav-side">
+      <div class="lang" role="group" aria-label="Language" data-i18n-label="a.language">
+        <button type="button" data-lang="en" aria-pressed="true">EN</button>
+        <button type="button" data-lang="tr" aria-pressed="false">TR</button>
+      </div>
+      <a class="btn btn-small" href="#demo"><span data-i18n="nav.cta">Play demo</span></a>
+    </div>
+  </div>
+  <div class="az" id="az" aria-hidden="true"></div>
+</header>
 
-<div class="card">
-  <h3>How do I keep my progress on a new phone?</h3>
-  <p>Go to Profile → Back up Account and sign in with Apple. On the new phone,
-  choose the same option to get your account, coins and progress back.</p>
-</div>
+<main id="top">
 
-<div class="card">
-  <h3>I bought something and did not get it.</h3>
-  <p>Open the Coin Shop and tap Restore Purchases. Coins are delivered as soon
-  as the game can reach the server, so check your connection first. If it is
-  still missing, email us with your username.</p>
-</div>
+<!-- ───────────────────────── Hero ───────────────────────── -->
+<section class="hero night">
+  <div class="grain" aria-hidden="true"></div>
+  <div class="spot" id="spot" aria-hidden="true"></div>
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <p class="eyebrow"><span class="dot"></span><span data-i18n="hero.eyebrow">A to Z word game for iPhone</span></p>
+      <h1 class="display" id="heroTitle">
+        <span class="line"><span data-i18n="hero.l1">26 letters.</span></span>
+        <span class="line"><span data-i18n="hero.l2">4 minutes.</span></span>
+        <span class="line"><span class="go" data-i18n="hero.l3">Go.</span></span>
+      </h1>
+      <p class="lede" data-i18n="hero.lede">AlphaWord hands you one clue for every letter of the alphabet. Type the word, keep your combo alive and climb today's leaderboard before the clock runs out.</p>
+      <div class="cta-row">
+        <a class="btn btn-big magnet" href="#demo"><span data-i18n="hero.cta">Play the demo</span><svg><use href="#i-play"/></svg></a>
+        <span class="soon"><span class="soon-dot"></span><span data-i18n="soon">Coming soon to the App Store</span></span>
+      </div>
+      <ul class="facts">
+        <li data-i18n="hero.f1">Free to play</li>
+        <li data-i18n="hero.f2">No sign-up</li>
+        <li data-i18n="hero.f3">English &amp; Türkçe</li>
+      </ul>
+    </div>
 
-<div class="card">
-  <h3>What does Remove Ads remove?</h3>
-  <p>The ads shown between games. Videos that you choose to watch for a
-  reward stay available.</p>
-</div>
+    <!-- The orbit: 26 letter tiles circle the phone and get "solved" one by
+         one, like a run. Tiles are created and moved by site.js. -->
+    <div class="stage" id="stage" aria-hidden="true">
+      <div class="stage-glow"></div>
+      <div class="orbit" id="orbit"></div>
+      <div class="phone phone-hero" id="heroPhone"><img data-shot="game-hint" src="assets/img/en/game-hint.jpg" alt="" width="660" height="1434"></div>
+      <div class="chip chip-xp" data-depth="34"><svg><use href="#i-star"/></svg>+280 XP</div>
+      <div class="chip chip-combo" data-depth="52"><svg><use href="#i-flame"/></svg>×7</div>
+      <div class="chip chip-rank" data-depth="24"><span data-i18n="hero.rank">#7 worldwide today</span></div>
+    </div>
+  </div>
 
-<div class="card">
-  <h3>Can I play without an internet connection?</h3>
-  <p>You can play one game offline. Its result is saved on your phone and sent
-  the next time you are online; after that you can play again.</p>
-</div>
+  <!-- Real clues from the game, drifting past. -->
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track" id="clues"></div>
+  </div>
+</section>
 
-<div class="card">
-  <h3>How do I change my ad privacy choice?</h3>
-  <p>Where it applies, go to Profile → Privacy Settings. You can also allow or
-  refuse tracking in the iOS Settings app under Privacy &amp; Security →
-  Tracking.</p>
-</div>
+<!-- ───────────────────────── How it plays ───────────────────────── -->
+<section class="band light" id="play">
+  <div class="wrap">
+    <p class="kicker" data-i18n="play.kicker">How it plays</p>
+    <h2 class="title reveal" data-i18n="play.title">One clue. One word.<br>Next letter.</h2>
+    <div class="story">
+      <div class="story-phone">
+        <div class="phone" id="storyPhone">
+          <img class="on" data-step="0" data-shot="game" src="assets/img/en/game.jpg" alt="The game screen: the letter A and its clue" width="660" height="1434" loading="lazy">
+          <img data-step="1" data-shot="game-correct" src="assets/img/en/game-correct.jpg" alt="A right answer with its XP and combo" width="660" height="1434" loading="lazy">
+          <img data-step="2" data-shot="game-miss" src="assets/img/en/game-miss.jpg" alt="A wrong answer: one try left" width="660" height="1434" loading="lazy">
+          <img data-step="3" data-shot="game-extra-time" src="assets/img/en/game-extra-time.jpg" alt="Time is up: watch a video for 30 more seconds" width="660" height="1434" loading="lazy">
+        </div>
+      </div>
+      <ol class="steps" id="steps">
+        <li class="step on" data-step="0">
+          <span class="num">A</span>
+          <h3 data-i18n="play.s1.t">Read the clue</h3>
+          <p data-i18n="play.s1.p">Every letter comes with a short definition. The answer starts with that letter, and there are 26 of them between you and Z.</p>
+        </li>
+        <li class="step" data-step="1">
+          <span class="num">B</span>
+          <h3 data-i18n="play.s2.t">Type the word</h3>
+          <p data-i18n="play.s2.p">A right answer is worth 250 XP. Answer in a row and every word adds to your combo bonus.</p>
+        </li>
+        <li class="step" data-step="2">
+          <span class="num">C</span>
+          <h3 data-i18n="play.s3.t">Two tries per word</h3>
+          <p data-i18n="play.s3.p">Miss once and you get another go. A one-letter typo in a longer word does not even count.</p>
+        </li>
+        <li class="step" data-step="3">
+          <span class="num">D</span>
+          <h3 data-i18n="play.s4.t">Beat the clock</h3>
+          <p data-i18n="play.s4.p">Four minutes for the whole alphabet. When time is up, one short video buys 30 more seconds, once per game.</p>
+        </li>
+      </ol>
+    </div>
+  </div>
+</section>
 
-<div class="card">
-  <h3>How do I delete my account?</h3>
-  <p>Go to Profile → Delete Account, or email us from any address and tell us
-  your username. Deleting an account cannot be undone.</p>
-</div>
+<!-- ───────────────────────── Power-ups ───────────────────────── -->
+<section class="band soft" id="powerups">
+  <div class="wrap">
+    <p class="kicker" data-i18n="pu.kicker">Power-ups</p>
+    <h2 class="title reveal" data-i18n="pu.title">Stuck on a word?<br>You have three ways out.</h2>
+    <div class="cards3">
 
-<footer>
-  <a href="privacy.html">Privacy Policy</a> · © 2026 Arda Toprak
-</footer>
+      <article class="pcard hint tilt reveal">
+        <div class="pcard-demo">
+          <div class="hint-tiles" id="hintTiles"></div>
+        </div>
+        <div class="pcard-body">
+          <span class="picon"><svg><use href="#i-bulb"/></svg></span>
+          <h3 data-i18n="pu.hint.t">Hint</h3>
+          <p data-i18n="pu.hint.p">First the word's shape, then its letters, one by one. Longer words get more hints.</p>
+          <span class="cost"><svg><use href="#i-coin"/></svg><span data-i18n="pu.hint.c">10 coins a hint</span></span>
+        </div>
+      </article>
+
+      <article class="pcard skip tilt reveal">
+        <div class="pcard-demo">
+          <div class="flip" id="flip">
+            <div class="flip-in">
+              <div class="flip-face flip-front"><b>H</b><span data-i18n="pu.skip.clue">The line where the sky appears to meet the ground.</span></div>
+              <div class="flip-face flip-back"><small data-i18n="pu.skip.label">THE ANSWER WAS</small><b>HORIZON</b></div>
+            </div>
+          </div>
+        </div>
+        <div class="pcard-body">
+          <span class="picon"><svg><use href="#i-skip"/></svg></span>
+          <h3 data-i18n="pu.skip.t">Skip</h3>
+          <p data-i18n="pu.skip.p">Jump to the next letter and keep your combo. You still get to see what the word was.</p>
+          <span class="cost"><svg><use href="#i-coin"/></svg><span data-i18n="pu.skip.c">2 free, then 30 coins</span></span>
+        </div>
+      </article>
+
+      <article class="pcard freeze tilt reveal">
+        <div class="pcard-demo">
+          <div class="frost" id="frost"></div>
+          <div class="ice-clock"><svg><use href="#i-snow"/></svg><b id="iceTime">2:14</b></div>
+        </div>
+        <div class="pcard-body">
+          <span class="picon"><svg><use href="#i-snow"/></svg></span>
+          <h3 data-i18n="pu.freeze.t">Freeze</h3>
+          <p data-i18n="pu.freeze.p">Stop the clock for 30 seconds and think it through. Twice per game.</p>
+          <span class="cost"><svg><use href="#i-coin"/></svg><span data-i18n="pu.freeze.c">50 coins</span></span>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ───────────────────────── Playable demo ───────────────────────── -->
+<section class="band night" id="demo">
+  <div class="grain" aria-hidden="true"></div>
+  <div class="wrap demo-grid">
+    <div class="demo-copy">
+      <p class="kicker" data-i18n="demo.kicker">Try it here</p>
+      <h2 class="title reveal" data-i18n="demo.title">Eight letters.<br>75 seconds.</h2>
+      <p class="lede" data-i18n="demo.lede">The same rules as the app, cut down to A through H: two tries per word, a combo for answers in a row, and all three power-ups.</p>
+      <ul class="ticks">
+        <li><svg><use href="#i-check"/></svg><span data-i18n="demo.t1">Real clues from the game's 500-word pool</span></li>
+        <li><svg><use href="#i-check"/></svg><span data-i18n="demo.t2">250 XP a word, plus 10 for every step of your combo</span></li>
+        <li><svg><use href="#i-check"/></svg><span data-i18n="demo.t3">Words and clues are in English for now</span></li>
+      </ul>
+    </div>
+
+    <!-- The demo. Everything inside is driven by the Demo part of site.js. -->
+    <div class="game" id="game" data-state="idle">
+      <div class="g-top">
+        <span class="g-brand">AlphaWord</span>
+        <span class="g-coins"><svg><use href="#i-coin"/></svg><b id="gCoins">300</b></span>
+        <span class="g-time" id="gTimeBox"><svg><use href="#i-clock"/></svg><b id="gTime">1:15</b></span>
+      </div>
+      <div class="g-meta">
+        <span class="g-run"><span data-i18n="demo.run">RUN</span>: <b id="gRun">0/8</b></span>
+        <span class="g-combo" id="gCombo" hidden><svg><use href="#i-flame"/></svg>×<b id="gComboN">2</b></span>
+        <span class="g-xp"><svg><use href="#i-star"/></svg><b id="gXp">0</b> XP</span>
+      </div>
+      <div class="g-bar"><i id="gBar"></i></div>
+      <div class="g-az" id="gAz"></div>
+
+      <div class="g-card">
+        <div class="g-letter" id="gLetter">A</div>
+        <div class="g-clue" id="gClueBox"><small id="gClueLabel" hidden></small><p id="gClue">—</p></div>
+      </div>
+
+      <div class="g-hint" id="gHint" hidden></div>
+      <div class="g-slot"><div class="g-toast" id="gToast" role="status" hidden></div></div>
+
+      <form class="g-form" id="gForm" autocomplete="off">
+        <input id="gInput" type="text" inputmode="text" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="14" aria-label="Your answer" data-i18n-label="a.answer" data-i18n-ph="demo.ph" placeholder="Type your answer…" disabled>
+        <button class="g-go" type="submit" aria-label="Submit" data-i18n-label="a.submit" disabled><svg><use href="#i-check"/></svg></button>
+      </form>
+
+      <div class="g-powers">
+        <button type="button" class="g-p p-hint" id="pHint" disabled><span><svg><use href="#i-bulb"/></svg><b data-i18n="demo.hint">Hint</b></span><small id="pHintSub">10</small></button>
+        <button type="button" class="g-p p-skip" id="pSkip" disabled><span><svg><use href="#i-skip"/></svg><b data-i18n="demo.skip">Skip</b></span><small id="pSkipSub">2 free</small></button>
+        <button type="button" class="g-p p-freeze" id="pFreeze" disabled><span><svg><use href="#i-snow"/></svg><b data-i18n="demo.freeze">Freeze</b></span><small id="pFreezeSub">10s · 50</small></button>
+      </div>
+      <p class="g-foot" data-i18n="demo.foot">Two tries per word · Skips keep your combo</p>
+
+      <!-- Shown before the first run and again at the end of one. -->
+      <div class="g-cover" id="gCover">
+        <div class="g-cover-in">
+          <p class="g-cover-k" id="gCoverK" data-i18n="demo.ready">Ready?</p>
+          <p class="g-score" id="gScore" hidden><b id="gScoreN">0</b> XP</p>
+          <div class="g-grid" id="gGrid" hidden></div>
+          <p class="g-cover-p" id="gCoverP" data-i18n="demo.readyp">The clock starts when you press play.</p>
+          <button type="button" class="btn btn-big" id="gStart"><span id="gStartT" data-i18n="demo.start">Start the run</span><svg><use href="#i-play"/></svg></button>
+          <p class="g-cover-soon" id="gSoon" hidden><span class="soon-dot"></span><span data-i18n="demo.soon">The full A to Z is coming to the App Store.</span></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ───────────────────────── Compete ───────────────────────── -->
+<section class="band light" id="compete">
+  <div class="wrap compete-grid">
+    <div>
+      <p class="kicker" data-i18n="co.kicker">Compete</p>
+      <h2 class="title reveal" data-i18n="co.title">A new leaderboard<br>every single day.</h2>
+      <p class="lede dark" data-i18n="co.lede">Only your best game of the day counts, so one great run is enough. Equal scores? The faster run goes on top.</p>
+      <div class="board" id="board">
+        <div class="board-tabs" role="tablist">
+          <button type="button" class="on" data-tab="global" data-i18n="co.global">Global</button>
+          <button type="button" data-tab="country" data-i18n="co.country">Country</button>
+          <button type="button" data-tab="friends" data-i18n="co.friends">Friends</button>
+        </div>
+        <ol class="board-rows" id="boardRows"></ol>
+        <p class="board-note"><span class="live"></span><span data-i18n="co.note">Sample board with made-up players</span></p>
+      </div>
+    </div>
+    <div class="fan">
+      <div class="phone fan-b"><img data-shot="results-levelup" src="assets/img/en/results-levelup.jpg" alt="The result screen: XP, level and today's rank" width="660" height="1434" loading="lazy"></div>
+      <div class="phone fan-a"><img data-shot="rank-ties" src="assets/img/en/rank-ties.jpg" alt="The daily leaderboard" width="660" height="1434" loading="lazy"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ───────────────────────── Keep going ───────────────────────── -->
+<section class="band soft" id="keep">
+  <div class="wrap">
+    <p class="kicker" data-i18n="kg.kicker">Keep going</p>
+    <h2 class="title reveal" data-i18n="kg.title">Come back tomorrow.<br>It remembers.</h2>
+    <div class="bento">
+      <article class="tile tile-streak reveal">
+        <div class="flame"><svg><use href="#i-flame"/></svg><b class="count" data-to="14">0</b></div>
+        <h3 data-i18n="kg.streak.t">Daily streak</h3>
+        <p data-i18n="kg.streak.p">One game a day keeps it alive. The card on the home screen counts down to the daily reset.</p>
+        <div class="days" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      </article>
+      <article class="tile tile-level reveal">
+        <div class="phone crop"><img data-shot="levelup" src="assets/img/en/levelup.jpg" alt="Level up screen" width="660" height="1434" loading="lazy"></div>
+        <div class="tile-txt">
+          <h3 data-i18n="kg.level.t">Levels</h3>
+          <p data-i18n="kg.level.p">Every word adds XP. Every level pays out coins.</p>
+        </div>
+      </article>
+      <article class="tile tile-coins reveal">
+        <div class="coin3d" aria-hidden="true"><span>+30</span></div>
+        <h3 data-i18n="kg.coins.t">Daily reward</h3>
+        <p data-i18n="kg.coins.p">Coins for showing up. Watch a short video to double them, if you feel like it.</p>
+      </article>
+      <article class="tile tile-friends reveal">
+        <div class="phone crop"><img data-shot="friends" src="assets/img/en/friends.jpg" alt="Friends list" width="660" height="1434" loading="lazy"></div>
+        <div class="tile-txt">
+          <h3 data-i18n="kg.friends.t">Friends</h3>
+          <p data-i18n="kg.friends.p">Add them by username and see who is ahead today.</p>
+        </div>
+      </article>
+      <article class="tile tile-lang reveal">
+        <h3 data-i18n="kg.lang.t">Speaks your language</h3>
+        <p data-i18n="kg.lang.p">English or Türkçe. It follows your phone, and switches on the spot from the profile screen. More languages are on the way.</p>
+        <!-- The app's own language list (Profile → Language), working on this page. -->
+        <div class="picker" role="group" aria-label="Language" data-i18n-label="a.language">
+          <button type="button" data-pick="auto" aria-pressed="true"><span><b data-i18n="kg.lang.auto">Automatic</b><small data-i18n="kg.lang.autos">Your browser's language</small></span><i></i></button>
+          <button type="button" data-pick="en" aria-pressed="false"><span><b>English</b></span><i></i></button>
+          <button type="button" data-pick="tr" aria-pressed="false"><span><b>Türkçe</b></span><i></i></button>
+        </div>
+        <p class="tiny" data-i18n="kg.lang.try">Try it: this page and every screen on it switch too.</p>
+      </article>
+      <article class="tile tile-nosign reveal">
+        <span class="big-at">@</span>
+        <h3 data-i18n="kg.nosign.t">No sign-up</h3>
+        <p data-i18n="kg.nosign.p">Pick a username and play. Back your account up with Apple whenever you like.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ───────────────────────── How it's built ───────────────────────── -->
+<section class="band night" id="build">
+  <div class="grain" aria-hidden="true"></div>
+  <div class="wrap">
+    <p class="kicker" data-i18n="b.kicker">How it's built</p>
+    <h2 class="title reveal" data-i18n="b.title">A small game,<br>built like a real product.</h2>
+    <div class="stats">
+      <div><b class="count" data-to="26">0</b><span data-i18n="b.st1">letters in every run</span></div>
+      <div><b class="count" data-to="500">0</b><span data-i18n="b.st2">words, each with its own clue</span></div>
+      <div><b class="count" data-to="238">0</b><span data-i18n="b.st3">automated tests</span></div>
+      <div><b class="count" data-to="2">0</b><span data-i18n="b.st4">languages, more to come</span></div>
+    </div>
+    <div class="tech">
+      <article class="tcard tilt reveal"><span class="tag">SwiftUI</span><h3 data-i18n="b.c1.t">Native, iOS 17 and up</h3><p data-i18n="b.c1.p">One SwiftUI codebase with layouts that adapt from iPhone SE to Pro Max.</p></article>
+      <article class="tcard tilt reveal"><span class="tag">Supabase · Postgres</span><h3 data-i18n="b.c2.t">Scores the app cannot fake</h3><p data-i18n="b.c2.p">Row-level security, and results go through server functions. The app never writes a score directly.</p></article>
+      <article class="tcard tilt reveal"><span class="tag">StoreKit 2</span><h3 data-i18n="b.c3.t">Purchases checked twice</h3><p data-i18n="b.c3.p">Every purchase is verified on the server against Apple's signature and delivered exactly once.</p></article>
+      <article class="tcard tilt reveal"><span class="tag">AdMob · UMP · ATT</span><h3 data-i18n="b.c4.t">Ads that ask first</h3><p data-i18n="b.c4.p">A consent screen where the law asks for one, and Apple's tracking prompt. The choice can be changed later from the profile.</p></article>
+      <article class="tcard tilt reveal"><span class="tag">Sign in with Apple</span><h3 data-i18n="b.c5.t">An account without a form</h3><p data-i18n="b.c5.p">An anonymous account on first launch, an optional Apple backup, and account deletion inside the app.</p></article>
+      <article class="tcard tilt reveal"><span class="tag">Offline</span><h3 data-i18n="b.c6.t">Plays through a tunnel</h3><p data-i18n="b.c6.p">One game can be played with no connection. Its result is kept on the phone and sent later.</p></article>
+      <article class="tcard tilt reveal"><span class="tag">String Catalog</span><h3 data-i18n="b.c7.t">Built to be translated</h3><p data-i18n="b.c7.p">Adding a language is one row and one column. A test fails if a single text is missing its translation.</p></article>
+      <article class="tcard tilt reveal"><span class="tag">Swift Testing</span><h3 data-i18n="b.c8.t">Tested before every build</h3><p data-i18n="b.c8.p">Game rules, scoring, purchases and languages are covered by 238 automated tests.</p></article>
+    </div>
+    <p class="by"><span data-i18n="b.by">Designed and built by</span> <b>Arda Toprak</b></p>
+  </div>
+</section>
+
+<!-- ───────────────────────── Final call ───────────────────────── -->
+<section class="finale night">
+  <div class="grain" aria-hidden="true"></div>
+  <div class="giant" aria-hidden="true"><span>A</span><i></i><span>Z</span></div>
+  <div class="wrap finale-in">
+    <h2 class="display small reveal" data-i18n="f.title">The clock is ready<br>when you are.</h2>
+    <div class="cta-row center">
+      <a class="btn btn-big magnet" href="#demo"><span data-i18n="hero.cta">Play the demo</span><svg><use href="#i-play"/></svg></a>
+      <span class="soon"><span class="soon-dot"></span><span data-i18n="soon">Coming soon to the App Store</span></span>
+    </div>
+    <p class="fine" data-i18n="f.fine">AlphaWord is free to play. It shows ads and offers optional in-app purchases.</p>
+  </div>
+</section>
+
+<!-- ───────────────────────── Support ─────────────────────────
+     This address is the app's Support URL, so the contact details and the
+     common questions stay on this page. -->
+<section class="band light" id="support">
+  <div class="wrap support">
+    <div>
+      <p class="kicker" data-i18n="s.kicker">Support</p>
+      <h2 class="title small" data-i18n="s.title">Need a hand?</h2>
+      <p class="lede dark"><span data-i18n="s.lede">Email</span> <a href="mailto:ardattoprak@gmail.com">ardattoprak@gmail.com</a><span data-i18n="s.lede2">. Tell us your username and what happened; a screenshot helps.</span></p>
+    </div>
+    <div class="faq">
+      <details><summary data-i18n="s.q1">How do I keep my progress on a new phone?</summary><p data-i18n="s.a1">Go to Profile → Back up Account and sign in with Apple. On the new phone, choose the same option to get your account, coins and progress back.</p></details>
+      <details><summary data-i18n="s.q2">I bought something and did not get it.</summary><p data-i18n="s.a2">Open the Coin Shop and tap Restore Purchases. Coins are delivered as soon as the game can reach the server, so check your connection first. If it is still missing, email us with your username.</p></details>
+      <details><summary data-i18n="s.q3">What does Remove Ads remove?</summary><p data-i18n="s.a3">The ads shown between games. Videos that you choose to watch for a reward stay available.</p></details>
+      <details><summary data-i18n="s.q4">Can I play without an internet connection?</summary><p data-i18n="s.a4">You can play one game offline. Its result is saved on your phone and sent the next time you are online; after that you can play again.</p></details>
+      <details><summary data-i18n="s.q5">How do I change my ad privacy choice?</summary><p data-i18n="s.a5">Where it applies, go to Profile → Privacy Settings. You can also allow or refuse tracking in the iOS Settings app under Privacy &amp; Security → Tracking.</p></details>
+      <details><summary data-i18n="s.q6">How do I delete my account?</summary><p data-i18n="s.a6">Go to Profile → Delete Account, or email us from any address and tell us your username. Deleting an account cannot be undone.</p></details>
+    </div>
+  </div>
+</section>
+
 </main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <span class="wordmark">AlphaWord</span>
+    <nav aria-label="Legal" data-i18n-label="a.legal">
+      <a href="privacy.html" data-i18n="ft.privacy">Privacy Policy</a>
+      <a href="#support" data-i18n="ft.support">Support</a>
+    </nav>
+    <span class="copy">© 2026 Arda Toprak · <span data-i18n="ft.tm">App Store is a trademark of Apple Inc.</span></span>
+  </div>
+</footer>
+
+<canvas id="confetti" aria-hidden="true"></canvas>
+<script src="assets/js/site.js"></script>
 </body>
 </html>
